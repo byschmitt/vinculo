@@ -1,5 +1,7 @@
 # Vínculo
 
+**[Experimentar a demonstração](https://byschmitt.github.io/vinculo/)** · [Abrir o editor](https://byschmitt.github.io/vinculo/editor.html)
+
 Uma pessoa chega à bio de uma loja com 30 € para gastar em um presente. Qual peça cabe no orçamento? No Vínculo, ela escolhe **Oferecer até 30 €** e vê uma caneca de 24 €, o motivo da sugestão e um exemplo de uso. Também pode abrir o catálogo inteiro.
 
 Projeto pessoal de [Alan Schmitt](https://github.com/byschmitt). Este repositório reúne a demonstração interativa e o código do protótipo.
