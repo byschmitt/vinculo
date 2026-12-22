@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Vínculo · Demonstração de bios</title>
+  <meta name="author" content="Alan Schmitt">
+  <meta name="description" content="Explore três perfis fictícios e experimente o editor visual de uma página de link na bio. Projeto pessoal de Alan Schmitt.">
+  <link rel="stylesheet" href="bios.css">
+  <script src="bio-layout.js" defer></script>
+  <script src="bio-profiles.js" defer></script>
+  <script src="bios.js" defer></script>
+</head>
+<body data-profile="loja">
+  <a class="skip-link" href="#bio">Saltar para a bio</a>
+
+  <header class="demo-bar">
+    <div class="demo-inner">
+      <div class="demo-identity">
+        <span class="wordmark"><span class="wordmark-icon" aria-hidden="true"></span>Vínculo</span>
+        <span class="demo-label">Demonstração</span>
+      </div>
+      <nav class="profile-nav" aria-label="Escolher perfil da demonstração">
+        <a href="#loja" data-profile-link="loja" aria-current="page">Loja</a>
+        <a href="#fotografia" data-profile-link="fotografia">Fotografia</a>
+        <a href="#consultoria" data-profile-link="consultoria">Consultoria</a>
+      </nav>
+      <div class="demo-actions">
+        <label class="layout-control" for="desktop-layout">
+          <span>Layout no PC</span>
+          <select id="desktop-layout">
+            <option value="vitrine">Vitrine</option>
+            <option value="destaque">Destaque</option>
+            <option value="colunas">Colunas</option>
+            <option value="personalizado" hidden>Personalizado</option>
+          </select>
+        </label>
+        <a class="edit-link" id="edit-bio" href="editor.html#loja">Editar bio</a>
+        <button class="compare-button" id="open-comparison" type="button" aria-haspopup="dialog">Sobre</button>
+      </div>
+    </div>
+  </header>
+
+  <noscript><p class="shell">Ative o JavaScript para experimentar as bios interativas.</p></noscript>
+
+  <main class="bio shell" id="bio" data-layout="vitrine" tabindex="-1" hidden>
+    <section class="identity" data-bio-block="perfil" aria-labelledby="profile-name">
+      <div class="mobile-cover" aria-hidden="true"></div>
+      <div class="identity-copy">
+        <span class="profile-avatar" id="profile-avatar" aria-hidden="true"></span>
+        <p class="profile-type" id="profile-type"></p>
+        <h1 id="profile-name" tabindex="-1"></h1>
+        <p class="profile-description" id="profile-description"></p>
+      </div>
+      <figure class="profile-figure">
+        <img class="profile-photo" id="profile-photo" width="960" height="640" alt="">
+        <figcaption id="profile-caption"></figcaption>
+      </figure>
+    </section>
+
+    <div class="visitor">
+      <section class="guide" data-bio-block="orientacao" aria-label="Orientação">
+        <button class="guide-toggle" id="guide-toggle" type="button" aria-expanded="false" aria-controls="guide-options">
+          Ajude-me a escolher <span class="guide-indicator" aria-hidden="true"></span>
+        </button>
+        <div class="guide-options" id="guide-options">
+          <h2 id="guide-title"></h2>
+          <div class="intentions" id="intentions" role="group" aria-labelledby="guide-title"></div>
+          <div class="guide-links">
+            <button class="text-button all-button" type="button" data-intention="all" aria-controls="results">Ver tudo</button>
+            <button class="text-button" type="button" data-detail="contact" aria-haspopup="dialog">Tenho outra necessidade</button>
+          </div>
+        </div>
+      </section>
+
+      <p class="sr-only" id="update-status" role="status"></p>
+      <section class="results" id="results" data-bio-block="ofertas" aria-labelledby="results-title">
+        <h2 id="results-title"></h2>
+        <div id="result-cards"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer shell">
+    <span>Vínculo · Projeto pessoal de Alan Schmitt</span>
+    <span>Perfis, exemplos e preços fictícios.</span>
+  </footer>
+
+  <dialog class="dialog comparison" id="comparison" aria-labelledby="comparison-title">
+    <button class="dialog-close" data-close type="button" aria-label="Fechar" autofocus>×</button>
+    <p class="dialog-kicker">Vínculo · Alan Schmitt</p>
+    <h2 id="comparison-title">Da bio à escolha de uma oferta</h2>
+    <div class="comparison-grid">
+      <section aria-labelledby="visitor-heading">
+        <h3 id="visitor-heading">Como visitante</h3>
+        <p>Escolha um perfil e indique o que procura. A bio recomenda uma oferta e explica porquê. Use «Ver tudo» para voltar ao catálogo.</p>
+      </section>
+      <section aria-labelledby="vinculo-heading">
+        <h3 id="vinculo-heading">Como autor</h3>
+        <p>Abra «Editar bio», mova os blocos e veja como a ordem muda no telemóvel. «Guardar» mantém o layout neste navegador.</p>
+      </section>
+    </div>
+    <p class="dialog-note">Os perfis são fictícios. Esta demonstração não envia pedidos, reserva horários nem processa pagamentos.</p>
+    <button class="primary-button" data-close type="button">Voltar à bio</button>
+  </dialog>
+
+  <dialog class="dialog" id="detail" aria-labelledby="detail-title">
+    <button class="dialog-close" data-close type="button" aria-label="Fechar e voltar à bio" autofocus>×</button>
+    <p class="dialog-kicker" id="detail-kicker"></p>
+    <h2 id="detail-title"></h2>
+    <p id="detail-description"></p>
+    <dl class="detail-facts" id="detail-facts"></dl>
+    <p class="dialog-note" id="detail-note"></p>
+    <button class="primary-button" data-close type="button">Voltar à bio</button>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "vinculo-demo",
+  "version": "1.0.0",
+  "description": "Editor visual e catálogo interativo para páginas de link na bio.",
+  "author": "Alan Schmitt",
+  "private": true,
+  "license": "Apache-2.0",
+  "scripts": {
+    "test": "node tests/bios.cjs && node tests/editor.cjs",
+    "screenshots": "node tests/screenshots.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

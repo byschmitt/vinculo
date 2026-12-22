@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Editar bio · Vínculo</title>
+  <link rel="stylesheet" href="editor.css">
+  <script src="bio-profiles.js" defer></script>
+  <script src="bio-layout.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body data-profile="loja">
+  <a class="skip-link" href="#editor-board">Saltar para o editor</a>
+  <header class="editor-bar">
+    <div class="editor-shell editor-bar-inner">
+      <span class="wordmark"><span class="wordmark-icon" aria-hidden="true"></span>Vínculo</span>
+      <div class="editor-actions">
+        <a class="action action-link" id="editor-public" href="index.html#loja">Ver bio <span aria-hidden="true">↗</span></a>
+        <button class="action action-primary" id="editor-save" type="button" disabled>Guardar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="editor-shell editor-main">
+    <div class="editor-intro">
+      <div>
+        <h1>Editar bio</h1>
+        <p id="editor-help">Arraste os blocos pela pega e ajuste o tamanho pelo canto. Com o teclado, selecione uma pega e use as setas.</p>
+      </div>
+      <label class="profile-control" for="editor-profile">
+        <span>Perfil</span>
+        <select id="editor-profile">
+          <option value="loja">Casa Orla</option>
+          <option value="fotografia">Tomás Luz</option>
+          <option value="consultoria">Inês Vale</option>
+        </select>
+      </label>
+    </div>
+
+    <noscript><p>Ative o JavaScript para editar a bio.</p></noscript>
+
+    <div class="editor-workspace">
+      <section class="editor-panel board-panel" id="editor-board" aria-labelledby="canvas-label" tabindex="-1">
+        <div class="panel-head">
+          <div>
+            <h2 id="canvas-label">Composição no computador</h2>
+            <p>Grelha de 12 colunas</p>
+          </div>
+          <p class="save-state" id="editor-save-state" data-state="original" role="status">Layout original</p>
+        </div>
+        <div class="board-surface">
+          <div class="grid-ruler" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+          <div class="editor-grid" id="editor-grid" aria-describedby="editor-help">
+            <article class="editor-block" data-block="perfil" aria-labelledby="block-perfil">
+              <button class="handle handle-move" type="button" data-handle="move" aria-label="Mover Perfil" title="Arrastar Perfil"><span aria-hidden="true"></span></button>
+              <h3 id="block-perfil">Perfil</h3>
+              <div class="block-content block-profile">
+                <img class="hero-image" id="editor-hero" src="media/loja.jpg" alt="">
+                <p class="block-name" id="editor-name">Casa Orla</p>
+                <p class="block-note" id="editor-category">Cerâmica de autor</p>
+              </div>
+              <button class="handle handle-resize" type="button" data-handle="resize" aria-label="Redimensionar Perfil" title="Redimensionar Perfil"><span aria-hidden="true"></span></button>
+            </article>
+            <article class="editor-block" data-block="orientacao" aria-labelledby="block-orientacao">
+              <button class="handle handle-move" type="button" data-handle="move" aria-label="Mover Orientação" title="Arrastar Orientação"><span aria-hidden="true"></span></button>
+              <h3 id="block-orientacao">Orientação</h3>
+              <div class="block-content block-guide">
+                <p id="editor-question">O que procura hoje?</p>
+                <p class="guide-choice" id="editor-choice">Oferecer até 30 €</p>
+              </div>
+              <button class="handle handle-resize" type="button" data-handle="resize" aria-label="Redimensionar Orientação" title="Redimensionar Orientação"><span aria-hidden="true"></span></button>
+            </article>
+            <article class="editor-block" data-block="ofertas" aria-labelledby="block-ofertas">
+              <button class="handle handle-move" type="button" data-handle="move" aria-label="Mover Ofertas" title="Arrastar Ofertas"><span aria-hidden="true"></span></button>
+              <h3 id="block-ofertas">Ofertas</h3>
+              <div class="block-content block-offers">
+                <figure><img id="editor-offer-1" src="media/loja-1.jpg" alt=""><figcaption id="editor-offer-name-1">Caneca de grés</figcaption></figure>
+                <figure><img id="editor-offer-2" src="media/loja-2.jpg" alt=""><figcaption id="editor-offer-name-2">Jarra alta</figcaption></figure>
+              </div>
+              <button class="handle handle-resize" type="button" data-handle="resize" aria-label="Redimensionar Ofertas" title="Redimensionar Ofertas"><span aria-hidden="true"></span></button>
+            </article>
+          </div>
+        </div>
+        <div class="board-footer">
+          <p id="editor-status" class="board-status">Selecione um bloco para ver a sua posição.</p>
+          <button type="button" id="editor-reset" disabled>Restaurar layout original</button>
+        </div>
+        <p id="editor-announcement" class="sr-only" role="status"></p>
+      </section>
+
+      <section class="editor-panel preview-panel" aria-labelledby="preview-label">
+        <div class="panel-head">
+          <div>
+            <h2 id="preview-label">Prévia no telemóvel</h2>
+            <p>Acompanha a ordem dos blocos</p>
+          </div>
+          <span class="preview-live">Em direto</span>
+        </div>
+        <div class="phone-frame">
+          <iframe id="mobile-preview" title="Prévia da bio no telemóvel"></iframe>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
